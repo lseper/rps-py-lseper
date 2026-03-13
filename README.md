@@ -4,7 +4,7 @@ A simple REST API for playing Rock Paper Scissors, built with FastAPI and backed
 
 ## Prerequisites
 
-- Python 3.10+ (required for `str | None` union syntax)
+- Python 3.12+ (required for `str | None` union syntax)
 
 ## Installation
 
@@ -21,7 +21,7 @@ pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
-The server starts at `http://127.0.0.1:8000`. Interactive API docs are available at `/docs` (Swagger UI) and `/redoc`.
+The server starts at `http://localhost:8000`. Interactive API docs are available at `/docs` (Swagger UI) and `/redoc`.
 
 ## API Reference
 
@@ -32,7 +32,8 @@ POST /games
 ```
 
 ```bash
-curl -s -X POST http://127.0.0.1:8000/games
+curl -s -X POST http://localhost:8000/games \
+  -H "Content-Type: application/json"
 ```
 
 Response (`201 Created`):
@@ -60,7 +61,7 @@ POST /games/{game_id}/moves
 | `choice` | string | One of `rock`, `paper`, or `scissors`|
 
 ```bash
-curl -s -X POST http://127.0.0.1:8000/games/{game_id}/moves \
+curl -s -X POST http://localhost:8000/games/{game_id}/moves \
   -H "Content-Type: application/json" \
   -d '{"player": 1, "choice": "rock"}'
 ```
